@@ -29,6 +29,8 @@ import {
   UserPen,
   Copy,
   SmilePlus,
+  PictureInPicture2,
+  BellOff,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -63,6 +65,8 @@ const iconMap: Record<string, LucideIcon> = {
   UserPen,
   Copy,
   SmilePlus,
+  PictureInPicture2,
+  BellOff,
 };
 
 export function getIcon(iconName: string): LucideIcon {

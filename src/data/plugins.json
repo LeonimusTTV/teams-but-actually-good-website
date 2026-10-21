@@ -61,5 +61,19 @@
     "icon": "SmilePlus",
     "category": "Personalization",
     "enabled": false
+  },
+  {
+    "name": "PopupChat",
+    "description": "Allow to pop out chats into separate windows.",
+    "icon": "PictureInPicture2",
+    "category": "Productivity",
+    "enabled": false
+  },
+  {
+    "name": "Notification Banner",
+    "description": "Allow you to remove Teams notification banners.",
+    "icon": "BellOff",
+    "category": "Personalization",
+    "enabled": false
   }
 ]
