@@ -1,8 +1,18 @@
+export type PluginCategory =
+  | "System"
+  | "Productivity"
+  | "Media"
+  | "Interface"
+  | "Personalization";
+
 export interface Plugin {
+  /** Plugin name in the mod's source (stable id). */
+  id: string;
   name: string;
   description: string;
   icon: string;
-  category: string;
+  category: PluginCategory;
+  /** On by default. Only Settings is, and it can't be turned off. */
   enabled: boolean;
 }
 
@@ -20,20 +30,18 @@ export interface Theme {
   isLight?: boolean;
 }
 
-export interface Feature {
-  num: string;
-  title: string;
-  description: string;
-  icon: string;
+export interface PlatformFile {
+  label: string;
+  /** Release asset name; `${version}` is replaced by the latest release version. */
+  file: string;
 }
 
 export interface Platform {
+  id: string;
   icon: string;
   name: string;
+  kind: "desktop" | "browser";
   requirement: string;
-  label: string;
-  extension: string;
-  url: string;
-  storeUrl?: string;
-  storeLabel?: string;
+  files: PlatformFile[];
+  store?: { label: string; url: string };
 }

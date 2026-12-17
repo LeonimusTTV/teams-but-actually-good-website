@@ -1,0 +1,22 @@
+.shot {
+  background: var(--paper);
+  padding: 10px;
+  border-radius: 22px;
+  box-shadow: var(--lift-hi);
+  transform: rotate(1.2deg);
+}
+
+.shot img {
+  width: 100%;
+  border-radius: 13px;
+}
+
+.shot figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 6px 2px;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}

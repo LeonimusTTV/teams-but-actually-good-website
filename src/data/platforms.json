@@ -1,64 +1,70 @@
 [
   {
+    "id": "windows",
     "icon": "Monitor",
     "name": "Windows",
-    "requirement": "Windows 10 / 11 · 64-bit",
-    "label": "Download for Windows",
-    "extension": ".exe",
-    "url": "https://github.com/LeonimusTTV/teams-but-actually-good/releases/latest/download/teams-but-actually-good_${version}_x64_en-US.msi"
+    "kind": "desktop",
+    "requirement": "Windows 10 / 11, 64-bit",
+    "files": [
+      { "label": "Installer (.exe)", "file": "Teams.But.actually.Good_${version}_x64-setup.exe" },
+      { "label": ".msi", "file": "Teams.But.actually.Good_${version}_x64_en-US.msi" }
+    ]
   },
   {
+    "id": "macos",
     "icon": "Apple",
     "name": "macOS",
-    "requirement": "macOS 11 Big Sur or later",
-    "label": "Download for macOS",
-    "extension": ".dmg",
-    "url": "https://github.com/LeonimusTTV/teams-but-actually-good/releases/latest/download/teams-but-actually-good_${version}_aarch64.dmg"
+    "kind": "desktop",
+    "requirement": "Apple Silicon (M1 and later)",
+    "files": [
+      { "label": ".dmg", "file": "Teams.But.actually.Good_${version}_aarch64.dmg" }
+    ]
   },
   {
+    "id": "linux",
     "icon": "Terminal",
     "name": "Linux",
-    "requirement": "Most distributions · .deb and .rpm",
-    "label": "Download for Linux",
-    "extension": ".AppImage",
-    "url": "https://github.com/LeonimusTTV/teams-but-actually-good/releases/latest/download/teams-but-actually-good_${version}_amd64.AppImage"
+    "kind": "desktop",
+    "requirement": "x86-64",
+    "files": [
+      { "label": ".AppImage", "file": "Teams.But.actually.Good_${version}_amd64.AppImage" },
+      { "label": ".deb", "file": "Teams.But.actually.Good_${version}_amd64.deb" },
+      { "label": ".rpm", "file": "Teams.But.actually.Good-${version}-1.x86_64.rpm" }
+    ]
   },
   {
+    "id": "chrome",
     "icon": "Chrome",
     "name": "Chrome",
-    "requirement": "Chrome / Chromium · v88+",
-    "label": "Add to Chrome",
-    "extension": ".zip",
-    "url": "https://github.com/LeonimusTTV/teams-but-actually-good/releases/latest/download/extension-chrome.zip",
-    "storeLabel": "Chrome Web Store",
-    "storeUrl": "https://chromewebstore.google.com/detail/ahbiodnejgedaflhonhabedfhmgigobc"
+    "kind": "browser",
+    "requirement": "Chrome and Chromium browsers",
+    "store": { "label": "Chrome Web Store", "url": "https://chromewebstore.google.com/detail/ahbiodnejgedaflhonhabedfhmgigobc" },
+    "files": [{ "label": ".zip", "file": "extension-chrome.zip" }]
   },
   {
+    "id": "edge",
+    "icon": "Globe",
+    "name": "Edge",
+    "kind": "browser",
+    "requirement": "Microsoft Edge",
+    "store": { "label": "Edge Add-ons", "url": "https://microsoftedge.microsoft.com/addons/detail/teams-but-actually-good/ocaeodnbiggglngjjnfcphbahppiikec" },
+    "files": [{ "label": ".zip", "file": "extension-chrome.zip" }]
+  },
+  {
+    "id": "firefox",
     "icon": "Flame",
     "name": "Firefox",
-    "requirement": "Firefox · v78 or later",
-    "label": "Add to Firefox",
-    "extension": ".zip",
-    "url": "https://github.com/LeonimusTTV/teams-but-actually-good/releases/latest/download/extension-firefox.zip",
-    "storeLabel": "Firefox Add-ons",
-    "storeUrl": "https://addons.mozilla.org/en-US/firefox/addon/teams-but-actually-good/"
+    "kind": "browser",
+    "requirement": "Firefox and forks",
+    "store": { "label": "Firefox Add-ons", "url": "https://addons.mozilla.org/en-US/firefox/addon/teams-but-actually-good/" },
+    "files": [{ "label": ".zip", "file": "extension-firefox.zip" }]
   },
   {
-    "icon": "Globe2",
-    "name": "Edge",
-    "requirement": "Microsoft Edge · v88+",
-    "label": "Add to Edge",
-    "extension": ".zip",
-    "url": "https://github.com/LeonimusTTV/teams-but-actually-good/releases/latest/download/extension-chrome.zip",
-    "storeLabel": "Edge Add-ons",
-    "storeUrl": "https://microsoftedge.microsoft.com/addons/detail/teams-but-actually-good/ocaeodnbiggglngjjnfcphbahppiikec"
-  },
-  {
+    "id": "safari",
     "icon": "Compass",
     "name": "Safari",
-    "requirement": "Safari · v14 or later",
-    "label": "Add to Safari",
-    "extension": ".zip",
-    "url": "https://github.com/LeonimusTTV/teams-but-actually-good/releases/latest/download/safari-extension-macos.zip"
+    "kind": "browser",
+    "requirement": "Safari on macOS",
+    "files": [{ "label": ".zip", "file": "safari-extension-macos.zip" }]
   }
 ]

@@ -1,77 +1,88 @@
 [
   {
+    "id": "Settings",
     "name": "Settings",
-    "description": "Shows the settings page where you can enable or disable plugins and change some options. (Also manage Themes)",
+    "description": "The settings page where you turn plugins on and off, pick a theme and write your own CSS.",
     "icon": "Cog",
     "category": "System",
     "enabled": true
   },
   {
+    "id": "NeverGoIdle",
     "name": "Never Go Idle",
-    "description": "Never go in idle mode, no more message about you being idle on Teams.",
+    "description": "Never go idle. No more Teams telling everyone you stepped away.",
     "icon": "UserRoundCheck",
     "category": "Productivity",
     "enabled": false
   },
   {
+    "id": "BetterGifs",
     "name": "Better Gifs",
-    "description": "Swap from Giphy to Kiply which has better gifs and no restriction from Microslop.",
+    "description": "Swaps Giphy for Kiply: better gifs, none of Microslop's restrictions.",
     "icon": "ImagePlay",
     "category": "Media",
     "enabled": false
   },
   {
+    "id": "BetterAppBar",
     "name": "Better App Bar",
-    "description": "Allow you to choose what to display in the app bar (bar on the left of your screen).",
+    "description": "Choose what shows in the app bar, the strip on the left of your screen.",
     "icon": "ChartBar",
     "category": "Interface",
     "enabled": false
   },
   {
+    "id": "BetterInputBar",
     "name": "Better Input Bar",
-    "description": "Allow you to choose what to display in the input bar (bar on the bottom of your screen).",
+    "description": "Choose what shows in the input bar. Bye, useless buttons.",
     "icon": "Keyboard",
     "category": "Interface",
     "enabled": false
   },
   {
+    "id": "StartupUser",
     "name": "Startup User",
-    "description": "Allow you to choose which user chat Teams will open on startup.",
+    "description": "Pick which chat Teams opens on startup.",
     "icon": "UserStar",
     "category": "Personalization",
     "enabled": false
   },
   {
+    "id": "CustomName",
     "name": "Custom Name",
-    "description": "Allow you to change the name of people.",
+    "description": "Rename people. Only you see it.",
     "icon": "UserPen",
     "category": "Personalization",
     "enabled": false
   },
   {
+    "id": "CopyMessage",
     "name": "Copy Message",
-    "description": "Allow you to copy messages easily.",
+    "description": "Copy a message in one click, as plain text.",
     "icon": "Copy",
     "category": "Interface",
     "enabled": false
   },
   {
+    "id": "CustomEmojis",
     "name": "Custom Emojis",
-    "description": "Allow to upload custom emojis into Teams (people can see them).",
+    "description": "Upload your own emojis. Other people see them too.",
     "icon": "SmilePlus",
     "category": "Personalization",
     "enabled": false
   },
   {
+    "id": "PopupChat",
     "name": "PopupChat",
-    "description": "Allow to pop out chats into separate windows.",
+    "description": "Pop a chat out into its own window.",
     "icon": "PictureInPicture2",
     "category": "Productivity",
     "enabled": false
   },
   {
+    "id": "NotificationBannerRemover",
     "name": "Notification Banner",
-    "description": "Allow you to remove Teams notification banners.",
+    "description": "Removes that annoying notification banner.",
     "icon": "BellOff",
     "category": "Personalization",
     "enabled": false

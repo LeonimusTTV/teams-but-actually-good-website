@@ -11,8 +11,6 @@
     "start": "bun server.mjs"
   },
   "dependencies": {
-    "framer-motion": "=15.0.2",
-    "geist": "=1.10.0",
     "lucide-react": "=0.577.0",
     "react": "=19.3.1",
     "react-dom": "=19.3.1",

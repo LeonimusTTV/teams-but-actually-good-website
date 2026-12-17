@@ -1,10 +1,11 @@
 import { Suspense, lazy, useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
+import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import {
   loadDownloadPage,
+  loadNotFoundPage,
   loadPluginsPage,
   loadThemesPage,
   preloadSecondaryRoutes,
@@ -13,87 +14,45 @@ import {
 const Download = lazy(loadDownloadPage);
 const Plugins = lazy(loadPluginsPage);
 const Themes = lazy(loadThemesPage);
+const NotFound = lazy(loadNotFoundPage);
 
 function RouteFallback() {
   return (
     <div className="route-loading" role="status" aria-live="polite">
-      <div className="route-loading__pulse" aria-hidden="true" />
-      <span className="route-loading__text">Loading page…</span>
+      Loading page…
     </div>
   );
 }
 
 function App() {
-  const location = useLocation();
-
+  // Warm the other pages once the browser is idle, so navigation is instant.
   useEffect(() => {
-    const browserWindow = window as Window & {
-      requestIdleCallback?: (
-        callback: IdleRequestCallback,
-        options?: IdleRequestOptions,
-      ) => number;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
       cancelIdleCallback?: (handle: number) => void;
     };
-
-    let timeoutId: number | undefined;
-    let idleId: number | undefined;
-
-    const preload = () => {
-      void preloadSecondaryRoutes();
-    };
-
-    if (browserWindow.requestIdleCallback) {
-      idleId = browserWindow.requestIdleCallback(preload, { timeout: 1500 });
-    } else {
-      timeoutId = window.setTimeout(preload, 250);
+    const preload = () => void preloadSecondaryRoutes();
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(preload, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
     }
-
-    return () => {
-      if (idleId !== undefined && browserWindow.cancelIdleCallback) {
-        browserWindow.cancelIdleCallback(idleId);
-      }
-
-      if (timeoutId !== undefined) {
-        window.clearTimeout(timeoutId);
-      }
-    };
+    const id = window.setTimeout(preload, 250);
+    return () => window.clearTimeout(id);
   }, []);
 
+  // Pages swap like a new sheet: a hard cut, no transition.
   return (
     <Layout>
-      <AnimatePresence
-        mode="wait"
-        initial={false}
-        onExitComplete={() => window.scrollTo({ top: 0, left: 0 })}
-      >
-        <Routes location={location} key={location.pathname}>
+      <ScrollToTop />
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
           <Route path="/" element={<Home />} />
-          <Route
-            path="/download"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <Download />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/plugins"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <Plugins />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/themes"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <Themes />
-              </Suspense>
-            }
-          />
+          <Route path="/download" element={<Download />} />
+          <Route path="/plugins" element={<Plugins />} />
+          <Route path="/themes" element={<Themes />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
-      </AnimatePresence>
+      </Suspense>
     </Layout>
   );
 }

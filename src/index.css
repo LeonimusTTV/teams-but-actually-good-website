@@ -1,58 +1,76 @@
+/* ─── Fonts (self-hosted) ─── */
 @font-face {
-  font-family: 'Geist';
-  src: url('/fonts/Geist-Variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: "Archivo";
   font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* ─── The sticker sheet world ─── */
 :root {
-  /* Midnight navy + cyan palette */
-  --color-accent: #22d3ee;
-  --color-accent-dim: #0891b2;
-  --color-accent-muted: rgba(34, 211, 238, 0.1);
-  --color-accent-glow: rgba(34, 211, 238, 0.06);
+  /* Liner (the sheet's backing paper) */
+  --liner: #e3e8ec;
+  --liner-dot: #ccd4db;
+  --die: #8b98a4;
+  /* Inks */
+  --ink: #141414;
+  --ink-2: #3c434a;
+  --paper: #ffffff;
+  /* Vinyl */
+  --orange: #ff5a1f;
+  --pink: #ff2e88;
+  --lime: #c8f03c;
+  --cobalt: #2a3cff;
 
-  /* Backgrounds */
-  --color-bg: #060910;
-  --color-bg-secondary: #0c1221;
-  --color-bg-tertiary: #121e30;
+  --lift: 0 1px 1px rgba(20, 20, 20, 0.08), 0 6px 14px -4px rgba(20, 20, 20, 0.28);
+  --lift-hi: 0 2px 2px rgba(20, 20, 20, 0.08), 0 16px 28px -8px rgba(20, 20, 20, 0.38);
+  --lift-drag: 0 3px 3px rgba(20, 20, 20, 0.08), 0 26px 40px -10px rgba(20, 20, 20, 0.45);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Text */
-  --color-text: #e4eef8;
-  --color-text-secondary: #8fadc1;
-  --color-text-tertiary: #6f8ba1;
+  --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 
-  /* Border */
-  --color-border: #1a2d42;
-  --color-border-hover: #2a4560;
+  --space-section: clamp(72px, 10vw, 120px);
 
-  /* Fonts */
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-ui: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-  /* Typography */
-  font-family: var(--font-ui);
-  line-height: 1.6;
-  font-weight: 400;
-
+  color-scheme: light;
+  font-family: var(--font);
+  line-height: 1.5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: var(--ink) var(--liner);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
 body {
-  margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-text);
   min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--liner);
+  background-image: radial-gradient(var(--liner-dot) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
 }
 
 #root {
@@ -62,296 +80,220 @@ body {
 }
 
 a {
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color 0.15s ease;
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
 }
 
-a:hover {
-  color: var(--color-text);
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--color-text);
-}
-
-h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-}
-
-h2 {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-}
-
 h3 {
-  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  text-wrap: balance;
 }
 
-p {
-  line-height: 1.7;
-  color: var(--color-text-secondary);
+.wrap {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.75rem 1.75rem;
-  font-size: 1rem;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.2s ease;
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
 }
 
-button:focus,
-button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-/* Utility classes */
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+/* ─── Headings & text ─── */
+.h-section {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.prose {
+  font-size: 1.12rem;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.prose + .prose {
+  margin-top: 12px;
 }
 
 .section {
-  padding: 4rem 0;
+  padding-bottom: var(--space-section);
 }
 
-@media (min-width: 768px) {
-  .section {
-    padding: 6rem 0;
-  }
+.section > .wrap > .h-section + * {
+  margin-top: 22px;
 }
 
-/* ─── Section label ─── */
-.section-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-accent);
-  margin-bottom: 1.5rem;
+/* ─── Sub-page head: printed straight on the liner ─── */
+.page-head {
+  padding: 72px 0 48px;
 }
 
-/* ─── Buttons ─── */
-.btn {
-  padding: 0.75rem 1.625rem;
-  border-radius: 6px;
-  font-weight: 500;
-  font-size: 0.9375rem;
-  font-family: var(--font-ui);
-  text-decoration: none;
-  transition: all 0.15s ease;
-  display: inline-block;
-  border: 1px solid transparent;
-  cursor: pointer;
-  line-height: 1.5;
+.page-head h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  max-width: 14ch;
 }
 
-.btn-primary {
-  background: var(--color-accent);
-  color: #060910;
-  font-weight: 600;
+.page-head p {
+  margin-top: 24px;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  max-width: 44ch;
 }
 
-.btn-primary:hover {
-  background: #38e8ff;
-  color: #060910;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--color-text-secondary);
-  border-color: transparent;
-  padding-left: 0;
-}
-
-.btn-ghost:hover {
-  color: var(--color-text);
-}
-
-.btn-secondary {
-  background: transparent;
-  border-color: var(--color-border-hover);
-  color: var(--color-text-secondary);
-}
-
-.btn-secondary:hover {
-  border-color: var(--color-accent);
-  color: var(--color-text);
-}
-
-/* ─── Film grain overlay ─── */
-/* SVG feTurbulence generates a film-grain texture entirely in CSS */
-@keyframes grain-shift {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  10% {
-    transform: translate(-5%, -8%);
-  }
-
-  20% {
-    transform: translate(-12%, 5%);
-  }
-
-  30% {
-    transform: translate(6%, -20%);
-  }
-
-  40% {
-    transform: translate(-5%, 22%);
-  }
-
-  50% {
-    transform: translate(-14%, 8%);
-  }
-
-  60% {
-    transform: translate(14%, 0%);
-  }
-
-  70% {
-    transform: translate(0%, 12%);
-  }
-
-  80% {
-    transform: translate(3%, 28%);
-  }
-
-  90% {
-    transform: translate(-8%, 8%);
-  }
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: -150%;
-  width: 400%;
-  height: 400%;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 160px 160px;
-  opacity: 0.032;
-  pointer-events: none;
-  z-index: 99996;
-  mix-blend-mode: overlay;
-  animation: grain-shift 10s steps(8) infinite;
-}
-
-.route-loading {
-  min-height: 45vh;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+/* ─── The primary action: an orange pill sticker ─── */
+.btn-sticker {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  color: var(--color-text-secondary);
-  text-align: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: var(--orange);
+  text-decoration: none;
+  cursor: pointer;
+  border: 5px solid var(--paper);
+  border-radius: 999px;
+  padding: 18px 30px 18px 26px;
+  box-shadow: var(--lift);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
 }
 
-.route-loading__pulse {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  border: 2px solid rgba(34, 211, 238, 0.25);
-  border-top-color: var(--color-accent);
-  animation: route-loading-spin 0.7s linear infinite;
+.btn-sticker:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: var(--lift-hi);
 }
 
-.route-loading__text {
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
+.btn-sticker:active {
+  transform: none;
+  box-shadow: var(--lift);
 }
 
-@keyframes route-loading-spin {
-  to {
-    transform: rotate(360deg);
-  }
+.btn-sticker svg {
+  width: 1.3em;
+  height: 1.3em;
+  stroke-width: 2.25;
+  flex: none;
 }
 
-/* ─── Button hover glow ─── */
-.btn-primary {
-  position: relative;
-  overflow: hidden;
+/* Small ink pills for individual files */
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  transition: transform 0.3s var(--ease);
 }
 
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.15) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.file-btn:hover {
+  transform: translateY(-2px);
 }
 
-.btn-primary:hover::after {
-  opacity: 1;
+.file-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
-/* ─── Nav link animated underline ─── */
-.nav-links a:not(.github-link) {
-  position: relative;
+.file-btn svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
 }
 
-.nav-links a:not(.github-link)::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.25s ease;
+/* ─── Peel & stick ─── */
+/* Each draggable owns its offset; declaring it here stops a nested sticker inheriting its parent's. */
+[data-drag] {
+  --dx: 0px;
+  --dy: 0px;
+  translate: var(--dx) var(--dy);
+  -webkit-user-drag: none;
 }
 
-.nav-links a:not(.github-link):hover::after,
-.nav-links a.active::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.can-drag [data-drag] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* ─── Smooth scrolling ─── */
-html {
-  scroll-behavior: smooth;
+.can-drag [data-drag].dragging {
+  cursor: grabbing;
+  box-shadow: var(--lift-drag) !important;
+  filter: none !important;
+}
+
+.snap {
+  transition:
+    translate 0.5s var(--ease),
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease) !important;
+}
+
+/* Only visible where dragging works */
+.drag-only {
+  display: none;
+}
+
+.can-drag .drag-only {
+  display: revert;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  body::before {
-    animation: none;
-  }
-
-  .route-loading__pulse {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
-@media (max-width: 767px) {
-  body::before {
-    animation: none;
-    opacity: 0.02;
-  }
+.route-loading {
+  padding: 120px 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--ink-2);
 }

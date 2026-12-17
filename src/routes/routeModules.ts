@@ -1,6 +1,7 @@
 export const loadDownloadPage = () => import("../pages/Download");
 export const loadPluginsPage = () => import("../pages/Plugins");
 export const loadThemesPage = () => import("../pages/Themes");
+export const loadNotFoundPage = () => import("../pages/NotFound");
 
 export function preloadRoute(path: string): void {
   switch (path) {
@@ -18,12 +19,6 @@ export function preloadRoute(path: string): void {
   }
 }
 
-export function preloadSecondaryRoutes(): Promise<
-  PromiseSettledResult<unknown>[]
-> {
-  return Promise.allSettled([
-    loadDownloadPage(),
-    loadPluginsPage(),
-    loadThemesPage(),
-  ]);
+export function preloadSecondaryRoutes(): Promise<PromiseSettledResult<unknown>[]> {
+  return Promise.allSettled([loadDownloadPage(), loadPluginsPage(), loadThemesPage()]);
 }

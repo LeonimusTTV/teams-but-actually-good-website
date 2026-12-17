@@ -1,124 +1,96 @@
 import "./Plugins.css";
 import pluginsData from "../data/plugins.json";
+import type { Plugin, PluginCategory } from "../data/types";
 import { getIcon } from "../data/iconMap";
-import PageHero from "../components/PageHero";
-import InfoGrid from "../components/InfoGrid";
-import PageTransition from "../components/PageTransition";
-import Reveal from "../components/Reveal";
 import Seo from "../components/Seo";
+import StickerSheet from "../components/StickerSheet";
+import { countWord } from "../lib/words";
 
-const plugins = pluginsData;
-const enabledCount = plugins.filter((p) => p.enabled).length;
-const optionalCount = plugins.filter((p) => !p.enabled).length;
-
-const infoCards = [
-  {
-    num: "01",
-    title: "Toggle from settings",
-    body: "Open the settings panel after installing. Enable or disable any plugin with one click. No restart. No drama.",
-  },
-  {
-    num: "02",
-    title: "Each plugin is independent",
-    body: "Nothing is coupled. Turn off what you don't want. The rest keeps working exactly as expected.",
-  },
-  {
-    num: "03",
-    title: "More coming",
-    body: "A plugin API is in the works. Write your own, share it with the community. Not ready yet, but it's coming.",
-  },
-];
+const plugins = pluginsData as Plugin[];
+const order: PluginCategory[] = ["System", "Interface", "Productivity", "Personalization", "Media"];
+const groups = order
+  .map((category) => ({ category, items: plugins.filter((p) => p.category === category) }))
+  .filter((g) => g.items.length > 0);
 
 export default function Plugins() {
+  const n = plugins.length;
   return (
-    <PageTransition>
+    <>
       <Seo
         title="Plugins"
-        description={`Browse all ${plugins.length} quality-of-life plugins for Teams but (actually) good — what each one does and which are enabled by default.`}
+        description={`All ${n} plugins in Teams but (actually) good: what each one does, and which one is on by default. Every other plugin is opt-in.`}
         path="/plugins"
       />
-      <div className="plugins-page">
-        <PageHero
-          label="Plugins"
-          title={
-            <>
-              {plugins.length} things
-              <br />
-              <em>we fixed.</em>
-            </>
-          }
-          subtitle="All pre-installed. Toggle each one from the settings panel. No restarts."
-          glowSide="left"
-        >
-          <div className="pl-meta">
-            <span className="pl-meta-item">
-              <span className="pl-meta-dot pl-meta-dot--on" />
-              {enabledCount} on by default
-            </span>
-            <span className="pl-meta-sep" />
-            <span className="pl-meta-item">
-              <span className="pl-meta-dot" />
-              {optionalCount} optional
-            </span>
-            <span className="pl-meta-sep" />
-            <span className="pl-meta-item">0 accounts needed</span>
-          </div>
-        </PageHero>
 
-        {/* Plugin list */}
-        <section className="pl-list-section">
-          <div className="container">
-            <div className="pl-list">
-              <Reveal>
-                <div className="pl-list-header">
-                  <span className="plh-num">#</span>
-                  <span className="plh-name">Plugin</span>
-                  <span className="plh-cat">Category</span>
-                  <span className="plh-status">Default</span>
-                </div>
-              </Reveal>
-              {plugins.map((plugin, i) => {
-                const Icon = getIcon(plugin.icon);
-                return (
-                  <Reveal
-                    key={plugin.name}
-                    className={`pl-row${plugin.enabled ? " pl-row--on" : ""}`}
-                    delay={i * 0.035}
-                    x={-16}
-                    y={0}
-                  >
-                    <span className="pl-num">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div className="pl-info">
-                      <div className="pl-name-row">
-                        <Icon className="pl-icon" strokeWidth={1.5} />
-                        <span className="pl-name">{plugin.name}</span>
-                      </div>
-                      <p className="pl-desc">{plugin.description}</p>
-                    </div>
-                    <span className="pl-cat">{plugin.category}</span>
-                    <span
-                      className={`pl-toggle${plugin.enabled ? " pl-toggle--on" : ""}`}
-                    >
-                      {plugin.enabled ? "On" : "Off"}
-                    </span>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+      <header className="page-head">
+        <div className="wrap">
+          <h1>{countWord(n, true)} things we fixed.</h1>
+          <p>
+            All pre-installed, all opt-in. Flip each one from a new tab in Teams
+            settings. Some have their own options behind the gear.
+          </p>
+        </div>
+      </header>
 
-        {/* Info grid */}
-        <section className="info-section">
-          <div className="container">
-            <Reveal delay={0.1}>
-              <InfoGrid cards={infoCards} cols={3} />
-            </Reveal>
+      <section className="section" aria-label="Plugin sheet">
+        <div className="wrap">
+          <StickerSheet title="Try them on." />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="list-title">
+        <div className="wrap">
+          <h2 className="h-section" id="list-title">
+            The full list.
+          </h2>
+          <div className="catalog">
+            {groups.map((g) => (
+              <div key={g.category} className="catalog__group">
+                <h3 className={`catalog__cat c-${g.category}`}>{g.category}</h3>
+                <ul>
+                  {g.items.map((p) => {
+                    const Icon = getIcon(p.icon);
+                    return (
+                      <li key={p.id}>
+                        <Icon aria-hidden="true" strokeWidth={1.75} />
+                        <div>
+                          <b>{p.name}</b>
+                          <p>{p.description}</p>
+                        </div>
+                        <span className={`catalog__state${p.enabled ? " is-on" : ""}`}>
+                          {p.enabled ? "Always on" : "Opt-in"}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
-        </section>
-      </div>
-    </PageTransition>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="how-title">
+        <div className="wrap how">
+          <h2 className="h-section" id="how-title">
+            How plugins work.
+          </h2>
+          <div className="how__cols">
+            <p className="prose">
+              <b>One switch each.</b> Open Teams settings, find the Teams but
+              (actually) good tab, flip what you want.
+            </p>
+            <p className="prose">
+              <b>Nothing is coupled.</b> Turn one off and the rest keep working
+              exactly as before.
+            </p>
+            <p className="prose">
+              <b>More are coming.</b> A plugin API is in the works so you can
+              write your own. Not ready yet.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
