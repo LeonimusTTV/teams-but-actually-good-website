@@ -18,7 +18,9 @@ export default function Home() {
   // Sticking the eleventh plugin on is worth seeing: bring the title into view.
   useEffect(() => {
     if (allOn && !wasAllOn.current) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     }
     wasAllOn.current = allOn;
@@ -36,16 +38,30 @@ export default function Home() {
         <div className="wrap">
           <h1
             className="hero__title"
-            aria-label={allOn ? "Teams is (actually) good. We fixed it." : "Teams is bad. We fixed it."}
+            aria-label={
+              allOn
+                ? "Teams is (actually) good. We fixed it."
+                : "Teams is bad. We fixed it."
+            }
           >
             <span className="hero__print" aria-hidden="true">
               Teams is{" "}
               <span className="hero__slot">
                 <span className="hero__bad">bad.</span>
-                <span className="hero__good">(actually) good.</span>
+                <span
+                  className="hero__good"
+                  style={{ translate: "0 calc(-50% - 0.2em)" }}
+                >
+                  (actually) good.
+                </span>
               </span>
             </span>
-            <span className="hero__vinyl" data-drag data-loose aria-hidden="true">
+            <span
+              className="hero__vinyl"
+              data-drag
+              data-loose
+              aria-hidden="true"
+            >
               We fixed it.
               <span className="hero__dot" data-drag data-loose>
                 Free &amp; open source
@@ -56,8 +72,10 @@ export default function Home() {
           <div className="hero__row">
             <p className="hero__lede">
               A free, open-source mod for Microsoft Teams.{" "}
-              <strong>{countWord(pluginCount, true)} plugins, all opt-in.</strong> Stick on the ones you
-              want, leave the rest on the sheet.
+              <strong>
+                {countWord(pluginCount, true)} plugins, all opt-in.
+              </strong>{" "}
+              Stick on the ones you want, leave the rest on the sheet.
             </p>
             <div className="hero__cta">
               <DownloadButton />
@@ -72,7 +90,10 @@ export default function Home() {
 
       <section className="section home-sheet" aria-label="Plugins">
         <div className="wrap">
-          <StickerSheet title="Your Teams, your stickers." onAllOnChange={setAllOn} />
+          <StickerSheet
+            title="Your Teams, your stickers."
+            onAllOnChange={setAllOn}
+          />
         </div>
       </section>
 
