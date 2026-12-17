@@ -38,7 +38,9 @@
   border-radius: 0.24em;
   box-shadow: var(--lift-hi);
   opacity: 0;
-  translate: 0 -50%;
+  /* Centre on the ink of "bad.", not on its line box: Archivo's glyphs sit
+     ~0.2em above the box's middle at this tight line-height */
+  translate: 0 calc(-50% - 0.2em);
   transform: rotate(-14deg) scale(1.9);
 }
 
@@ -203,6 +205,9 @@
 
   .hero__good {
     font-size: 0.74em;
+    /* smaller sticker on its own line: it needs less lift */
+    translate: 0 calc(-50% - 0.19em);
+    padding-block: 0.06em 0.1em;
   }
 
   .hero__vinyl {
