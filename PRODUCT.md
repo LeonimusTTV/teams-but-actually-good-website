@@ -42,7 +42,7 @@ A client-side runtime patch for Teams, not a replacement client: a browser exten
 - Name: "Teams but (actually) good", with "(actually)" as the signature beat.
 - Voice: sarcastic, blunt, short sentences, at Microsoft's expense ("Teams is bad. We fixed it.", "Microslop", "For the brave. Or the misguided."). Keep it.
 - Must say: "Not affiliated with or endorsed by Microsoft." Do not use Microsoft or Teams logos/branding as our own.
-- A logo exists in the mod repo (`assets/tbag-logo*.png`: glossy blue cat mascots holding a "T" tile, orange kitten), AI-generated per the README; the author welcomes an original replacement.
+- The site has its own original mark: the "(a)" cobalt sticker (see DESIGN.md, Logo). The mod repo still ships the older AI-generated cat logo (`assets/tbag-logo*.png`); it is not used on the site.
 
 ## Evidence on Hand
 

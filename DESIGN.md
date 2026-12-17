@@ -138,6 +138,12 @@ Pills (999px) for buttons and small stickers, a soft 18px radius for plugin stic
 ### Platform label
 - Detected platform: a solid white label with a lime "You're here" tag. Other platforms: dashed outline labels.
 
+### Logo
+- **The mark:** the brand "(actually)" pill boiled down to "(a)": a cobalt rounded-square sticker with a white die-cut edge, a −6° tilt, white Archivo 900 glyphs (outlined, no font needed) and the bottom-right corner peeling up to show the white back. Files: `public/logo.svg`, `public/apple-touch-icon.png` (on the liner, with a soft lift).
+- **Small sizes:** the favicon drops the peel, tilts only −3° and uses bigger, looser glyphs (`public/favicon.svg`, and `favicon.ico` 32/48). The 16px icon is upright so it stays sharp.
+- **Header:** keeps the text wordmark with its draggable pill; the mark would only repeat "(actually)" next to it.
+- Never put the mark on gradients, recolour it outside cobalt/white, or pair it with Microsoft or Teams logos.
+
 ### Navigation
 - Ink text links; the active one is solid. The brand "(actually)" pill is a draggable cobalt sticker. Double-click sends it home.
 
