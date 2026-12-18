@@ -11,16 +11,81 @@ const API_URL =
 
 export const platforms = platformsData as Platform[];
 
-/** Best guess at the visitor's platform. Browsers we ship a store extension for win over the OS. */
-export function detectPlatform(): Platform {
-  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
+const byId = (id: string) => platforms.find((p) => p.id === id);
+
+/** The browser extension that fits the visitor's browser, and what to call that browser. */
+export interface BrowserMatch {
+  platform: Platform;
+  /** The browser's own name: "Brave" still installs from the Chrome Web Store. */
+  name: string;
+}
+
+export interface Client {
+  /** Desktop app for the visitor's OS (Windows when unknown). */
+  os: Platform;
+  /** Extension for the visitor's browser, or null when none fits (phones, tablets, unknown). */
+  browser: BrowserMatch | null;
+}
+
+// Client hints (Chromium only, not in TypeScript's DOM lib yet).
+type NavigatorExtras = Navigator & {
+  userAgentData?: { brands?: { brand: string }[]; mobile?: boolean };
+  brave?: unknown;
+};
+
+/** Chromium forks that name themselves, in client hints or the user agent. */
+const CHROMIUM_FORKS: { name: string; brand?: string; ua?: RegExp }[] = [
+  { name: "Brave", brand: "Brave" },
+  { name: "Opera GX", brand: "Opera GX" },
+  { name: "Opera", brand: "Opera", ua: /OPR\// },
+  { name: "Vivaldi", brand: "Vivaldi", ua: /Vivaldi\// },
+  { name: "Yandex", brand: "YaBrowser", ua: /YaBrowser\// },
+];
+
+function detectBrowser(nav: NavigatorExtras): BrowserMatch | null {
+  const ua = nav.userAgent;
+  const brands = (nav.userAgentData?.brands ?? []).map((b) => b.brand);
+
+  // Extensions are desktop only. iPadOS Safari reports itself as a Mac, touch gives it away.
+  const iPad = /Macintosh/.test(ua) && nav.maxTouchPoints > 1;
+  if (nav.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/.test(ua) || iPad) return null;
+
+  const match = (id: string, name: string) => {
+    const platform = byId(id);
+    return platform ? { platform, name } : null;
+  };
+
+  if (brands.includes("Microsoft Edge") || /Edg\//.test(ua)) return match("edge", "Edge");
+  // Firefox and its forks (LibreWolf, Zen, Waterfox…) all keep "Firefox/" in the user agent.
+  if (/Firefox\//.test(ua)) return match("firefox", "Firefox");
+
+  const isChromium = brands.includes("Chromium") || /Chrome\/|Chromium\//.test(ua);
+  if (isChromium) {
+    // Brave hides from the user agent but exposes navigator.brave.
+    if (nav.brave) return match("chrome", "Brave");
+    const fork = CHROMIUM_FORKS.find(
+      (f) => (f.brand && brands.includes(f.brand)) || (f.ua && f.ua.test(ua)),
+    );
+    return match("chrome", fork?.name ?? "Chrome");
+  }
+
+  if (/Safari\//.test(ua) && /Macintosh/.test(ua)) return match("safari", "Safari");
+  return null;
+}
+
+function detectOs(ua: string): Platform {
   let id = "windows";
-  if (/Edg\//.test(ua)) id = "edge";
-  else if (/Firefox\//.test(ua)) id = "firefox";
-  else if (/Windows/.test(ua)) id = "windows";
+  if (/Windows/.test(ua)) id = "windows";
   else if (/Macintosh/.test(ua)) id = "macos";
   else if (/Linux/.test(ua) && !/Android/.test(ua)) id = "linux";
-  return platforms.find((p) => p.id === id) ?? platforms[0];
+  return byId(id) ?? platforms[0];
+}
+
+/** Best guess at the visitor's OS and browser. */
+export function detectClient(): Client {
+  if (typeof navigator === "undefined") return { os: detectOs(""), browser: null };
+  const nav = navigator as NavigatorExtras;
+  return { os: detectOs(nav.userAgent), browser: detectBrowser(nav) };
 }
 
 let versionPromise: Promise<string | null> | null = null;
@@ -57,9 +122,9 @@ export function fileUrl(file: PlatformFile, version: string | null): string {
 }
 
 /** The one link a "Download" button should use for a platform. */
-export function primaryLink(p: Platform, version: string | null) {
+export function primaryLink(p: Platform, version: string | null, name = p.name) {
   return {
-    label: p.kind === "browser" ? `Add to ${p.name}` : `Download for ${p.name}`,
+    label: p.kind === "browser" ? `Add to ${name}` : `Download for ${name}`,
     href: p.store ? p.store.url : fileUrl(p.files[0], version),
     external: Boolean(p.store),
   };

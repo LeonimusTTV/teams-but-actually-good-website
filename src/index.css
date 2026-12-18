@@ -213,6 +213,30 @@ h3 {
   flex: none;
 }
 
+/* Secondary pill (browser extension): white vinyl, orange stays the one call to action */
+.btn-sticker--paper {
+  background: var(--paper);
+  border-color: var(--paper);
+  box-shadow: var(--lift), inset 0 0 0 2px var(--ink);
+}
+
+.btn-sticker--paper:hover {
+  box-shadow: var(--lift-hi), inset 0 0 0 2px var(--ink);
+}
+
+.btn-sticker--paper:active {
+  box-shadow: var(--lift), inset 0 0 0 2px var(--ink);
+}
+
+/* OS button + browser button, side by side, wrapping on narrow screens */
+.dl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: 14px;
+}
+
 /* Small ink pills for individual files */
 .file-btn {
   display: inline-flex;

@@ -46,7 +46,9 @@ export default function Plugins() {
           <div className="catalog">
             {groups.map((g) => (
               <div key={g.category} className="catalog__group">
-                <h3 className={`catalog__cat c-${g.category}`}>{g.category}</h3>
+                <h3 className={`catalog__cat c-${g.category}`} data-drag data-loose>
+                  {g.category}
+                </h3>
                 <ul>
                   {g.items.map((p) => {
                     const Icon = getIcon(p.icon);

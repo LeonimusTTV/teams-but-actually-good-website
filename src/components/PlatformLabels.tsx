@@ -1,21 +1,22 @@
 import { Download, ExternalLink } from "lucide-react";
 import "./PlatformLabels.css";
 import { getIcon } from "../data/iconMap";
-import { detectPlatform, fileUrl, platforms, useReleaseVersion } from "../lib/release";
+import { detectClient, fileUrl, platforms, useReleaseVersion } from "../lib/release";
 
 /**
- * Every platform as a label on the sheet. The visitor's platform is stuck on
- * (solid, lifted); the others are still die-cut on the liner (dashed).
+ * Every platform as a label on the sheet. The visitor's OS and browser are
+ * stuck on (solid, lifted); the others are still die-cut on the liner (dashed).
  */
 export default function PlatformLabels() {
   const version = useReleaseVersion();
-  const mine = detectPlatform().id;
+  const { os, browser } = detectClient();
+  const mine = new Set([os.id, browser?.platform.id]);
 
   return (
     <div className="labels">
       {platforms.map((p) => {
         const Icon = getIcon(p.icon);
-        const isMine = p.id === mine;
+        const isMine = mine.has(p.id);
         return (
           <article key={p.id} className={`label${isMine ? " label--mine" : ""}`}>
             <header className="label__head">
