@@ -15,10 +15,10 @@ export default function SettingsShot() {
           srcSet={`${jpg900} 900w, ${jpg1800} 1800w`}
           sizes="(max-width: 900px) 100vw, 60vw"
           width={1800}
-          height={634}
+          height={792}
           loading="lazy"
           decoding="async"
-          alt="The Teams but (actually) good settings tab inside Microsoft Teams: eleven plugins with on/off switches, and a Themes row with Default (Teams), Custom Themes and Example Theme."
+          alt="The Teams but (actually) good settings tab inside Microsoft Teams: eleven plugins with on/off switches, a Themes row with Default (Teams), Custom Themes and Example Theme, and a Sync section to upload, download, export or import your settings."
         />
       </picture>
       <figcaption>
