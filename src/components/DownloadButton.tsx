@@ -1,4 +1,4 @@
-import { Download, ExternalLink } from "lucide-react";
+import { Download, ExternalLink, MonitorSmartphone } from "lucide-react";
 import { detectClient, primaryLink, useReleaseVersion } from "../lib/release";
 
 type Link = ReturnType<typeof primaryLink>;
@@ -19,10 +19,21 @@ function StickerLink({ link, variant }: { link: Link; variant?: "paper" }) {
 /**
  * The orange pill: one click to the desktop app for the visitor's OS. When
  * their browser has an extension, a white pill next to it adds that too.
+ * On a phone or tablet there is nothing to install, so it says so instead.
  */
 export default function DownloadButton() {
   const version = useReleaseVersion();
   const { os, browser } = detectClient();
+  if (!os) {
+    return (
+      <span className="dl-buttons">
+        <span className="btn-sticker btn-sticker--paper btn-sticker--note">
+          <MonitorSmartphone aria-hidden="true" />
+          Desktop only. Not on phones.
+        </span>
+      </span>
+    );
+  }
   return (
     <span className="dl-buttons">
       <StickerLink link={primaryLink(os, version)} />

@@ -228,6 +228,15 @@ h3 {
   box-shadow: var(--lift), inset 0 0 0 2px var(--ink);
 }
 
+/* Not a link: shown instead of the download on phones and tablets */
+.btn-sticker--note,
+.btn-sticker--note:hover,
+.btn-sticker--note:active {
+  cursor: default;
+  transform: none;
+  box-shadow: var(--lift), inset 0 0 0 2px var(--ink);
+}
+
 /* OS button + browser button, side by side, wrapping on narrow screens */
 .dl-buttons {
   display: flex;

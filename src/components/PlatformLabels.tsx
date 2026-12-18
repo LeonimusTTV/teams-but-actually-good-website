@@ -10,7 +10,8 @@ import { detectClient, fileUrl, platforms, useReleaseVersion } from "../lib/rele
 export default function PlatformLabels() {
   const version = useReleaseVersion();
   const { os, browser } = detectClient();
-  const mine = new Set([os.id, browser?.platform.id]);
+  // Nothing is "yours" on a phone or tablet: os and browser are both null there.
+  const mine = new Set([os?.id, browser?.platform.id]);
 
   return (
     <div className="labels">

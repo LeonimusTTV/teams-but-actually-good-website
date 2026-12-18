@@ -21,8 +21,10 @@ export interface BrowserMatch {
 }
 
 export interface Client {
-  /** Desktop app for the visitor's OS (Windows when unknown). */
-  os: Platform;
+  /** Phone or tablet: nothing here installs there. */
+  mobile: boolean;
+  /** Desktop app for the visitor's OS (Windows when unknown), or null on phones and tablets. */
+  os: Platform | null;
   /** Extension for the visitor's browser, or null when none fits (phones, tablets, unknown). */
   browser: BrowserMatch | null;
 }
@@ -42,13 +44,16 @@ const CHROMIUM_FORKS: { name: string; brand?: string; ua?: RegExp }[] = [
   { name: "Yandex", brand: "YaBrowser", ua: /YaBrowser\// },
 ];
 
+/** Phones and tablets. iPadOS Safari reports itself as a Mac, touch gives it away. */
+function isMobile(nav: NavigatorExtras): boolean {
+  const ua = nav.userAgent;
+  const iPad = /Macintosh/.test(ua) && nav.maxTouchPoints > 1;
+  return Boolean(nav.userAgentData?.mobile) || /Android|iPhone|iPad|iPod|Mobile/.test(ua) || iPad;
+}
+
 function detectBrowser(nav: NavigatorExtras): BrowserMatch | null {
   const ua = nav.userAgent;
   const brands = (nav.userAgentData?.brands ?? []).map((b) => b.brand);
-
-  // Extensions are desktop only. iPadOS Safari reports itself as a Mac, touch gives it away.
-  const iPad = /Macintosh/.test(ua) && nav.maxTouchPoints > 1;
-  if (nav.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/.test(ua) || iPad) return null;
 
   const match = (id: string, name: string) => {
     const platform = byId(id);
@@ -83,9 +88,11 @@ function detectOs(ua: string): Platform {
 
 /** Best guess at the visitor's OS and browser. */
 export function detectClient(): Client {
-  if (typeof navigator === "undefined") return { os: detectOs(""), browser: null };
+  if (typeof navigator === "undefined") return { mobile: false, os: detectOs(""), browser: null };
   const nav = navigator as NavigatorExtras;
-  return { os: detectOs(nav.userAgent), browser: detectBrowser(nav) };
+  // The desktop app and the extensions are desktop only: offer nothing on a phone or tablet.
+  if (isMobile(nav)) return { mobile: true, os: null, browser: null };
+  return { mobile: false, os: detectOs(nav.userAgent), browser: detectBrowser(nav) };
 }
 
 let versionPromise: Promise<string | null> | null = null;
